@@ -1,16 +1,42 @@
 # Water and NaCl in carbon nanotubes
 
-How much salt enters a carbon nanotube, and how freely do the ions move once inside? This repository pairs molecular dynamics simulations of **carbon nanotubes (CNTs) connected to reservoirs** with **periodic CNTs** and **independent bulk solutions**. The first geometry measures uptake. The other two let us compare transport under confinement and in bulk water.
+This repository contains GROMACS inputs, Python analysis scripts and simulation results for **pure water and aqueous sodium chloride (NaCl) in carbon nanotubes (CNTs)**. We study how tube radius affects water structure, water uptake and axial diffusion. In salt solutions, we also measure how many ions enter the tube and how their collective motion contributes to electrical conductivity.
 
-[Choose a system](#choose-a-system) · [Explore the data](#explore-the-data) · [Transport analysis](#transport-analysis) · [Simulation files](#simulation-files)
+[Features](#features) · [Getting started](#getting-started) · [Choose a system](#choose-a-system) · [Explore the data](#explore-the-data) · [Transport analysis](#transport-analysis) · [Simulation files](#simulation-files)
 
-<p align="center">
-  <img src="docs/figures/cnt22-reservoirs.png" width="740" alt="A (22,22) nanotube connects two aqueous NaCl reservoirs. Arrows mark the channel diameter, radius, length and reservoir lengths.">
-</p>
+## Features
 
-*An open (22,22) CNT connects two reservoirs at a nominal NaCl concentration of 5 M. The tube axis runs along z. Carbon is teal, oxygen red, hydrogen light gray, sodium blue and chloride green.*
+- Compare pure water and NaCl solutions across eight armchair CNT radii.
+- Measure water and ion concentrations in the channel and reservoirs, and examine radial water profiles and deficit lengths.
+- Compare water self-diffusion from mean squared displacement (MSD) and velocity autocorrelation functions (VACFs).
+- Calculate axial Na⁺ and Cl⁻ self-diffusion and compare Green–Kubo and Nernst–Einstein conductivities.
+- Use seven independent bulk simulations to study the concentration dependence of transport without carbon walls.
+
+## Getting started
+
+To explore the tables, clone the repository and run the [Python example](#explore-the-data) from its root. Only Python 3.8 or later is needed for the example.
+
+```bash
+git clone https://github.com/YINGYING679/cnt-water-nacl-md.git
+cd cnt-water-nacl-md
+```
+
+To work with the numerical analysis and plotting scripts, create a Python environment with the core dependencies.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install numpy scipy matplotlib
+```
+
+The [reservoir setup script](scripts/pure_water/setup_additional_pure_water_cnts.py) also imports the external `gmx_builder.modules.honeycomb_structure` module. The archived job scripts target a Slurm cluster. See [Simulation files](#simulation-files) for inputs and dependencies before launching jobs.
 
 ## Choose a system
+
+![Two baths joined by a CNT, a CNT that repeats along its axis, and a cubic bulk cell](docs/figures/systems.svg)
+
+*Figure 1. Simulation geometries used for both fluids. Source — project [reservoir inputs](CNT_NPT_reserivoir/) and [periodic and bulk inputs](CNT_NVT_reservoir_free/). Schematic sections are not to scale.*
+
 
 | Research question | Geometry | Coverage | Start here |
 |---|---|---|---|
@@ -20,7 +46,21 @@ How much salt enters a carbon nanotube, and how freely do the ions move once ins
 
 The open systems use armchair tubes (n,n) with n = 6, 8, 9, 10, 12, 22, 30 and 40. The periodic series uses n = 10, 12, 22, 30 and 40. The six nominal NaCl concentrations are 0.2, 1, 2, 3, 4 and 5 M.
 
-### Periodic CNTs
+### 1. CNT with two reservoirs
+
+Water can enter and leave through either end of the tube. For pure water, the channel and reservoirs contain only water molecules. In the NaCl series, both species of ion can also exchange with the reservoirs. Comparing the channel concentration with the reservoir concentration gives the partition ratio for each species.
+
+<p align="center">
+  <img src="docs/figures/cnt22-reservoirs.png" width="740" alt="A (22,22) nanotube connects two aqueous NaCl reservoirs. Arrows mark the channel diameter, radius, length and reservoir lengths.">
+</p>
+
+*Figure 2. Representative (22,22) CNT with nominal 5 M NaCl. The pure-water model uses the same channel and reservoir layout, so only the salt solution is shown here. Source — NPT snapshot `npt_20ns_to_500ns.part0002.gro`, seed 17.*
+
+The tube axis runs along z. Carbon is teal, oxygen red, hydrogen light gray, sodium blue and chloride green. The arrows mark the tube diameter, radius and length and the length of each reservoir.
+
+[Pure-water setup](scripts/pure_water/setup_additional_pure_water_cnts.py) · [NaCl inputs](CNT_NPT_reserivoir/nacl/) · [Ion partitioning analysis](scripts/nacl/analyze_new_radius_ion_partition_concentrations.py)
+
+### 2. Periodic CNTs
 
 The periodic models omit both reservoirs. Water and ions cross the periodic boundary along the tube axis. Each cell has a fixed number of particles, so the concentration inside the tube can differ substantially from the reservoir label.
 
@@ -29,14 +69,21 @@ The periodic models omit both reservoirs. Water and ions cross the periodic boun
 | ![Water inside a narrow periodic nanotube](CNT_NVT_reservoir_free/pure_water/cnt_10_10_periodic_8nm/NVT_pme09/cnt10_teal.png) | ![Water, sodium and chloride inside a wider periodic nanotube](CNT_NVT_reservoir_free/saltwater_NaCl/cnt_22_22_NaCl_5M_periodic_8nm/NVT_pme09/cnt22_5M.png) |
 | [183 water molecules](CNT_NVT_reservoir_free/pure_water/cnt_10_10_periodic_8nm/NVT_pme09/nvt.gro) | [1,283 water molecules and 86 NaCl pairs](CNT_NVT_reservoir_free/saltwater_NaCl/cnt_22_22_NaCl_5M_periodic_8nm/NVT_pme09/nvt.gro) |
 
+*Figure 3. Representative 10 ns NVT snapshots. Sources — the two linked `nvt.gro` files above. The examples illustrate different tube radii and compositions. To isolate the effect of salt, compare systems at the same radius.*
+
+[Pure-water structures](CNT_NVT_reservoir_free/pure_water/build_additional_periodic_8nm.py) · [NaCl placement](CNT_NVT_reservoir_free/saltwater_NaCl/build_cnt10_saltwater_8nm.py) · [Additional radii](CNT_NVT_reservoir_free/saltwater_NaCl/build_series.py)
+
+### 3. Independent bulk solutions
+
+Each cubic box contains pure water or one NaCl solution. The pure-water box contains 3,000 water molecules. The salt boxes contain 11, 55, 110, 165, 220 or 274 NaCl pairs. The equilibrated box volume determines the actual molarity. For example, the nominal 5 M bulk box contains 5.520 M NaCl.
+
+Read `Cw_M` and `Csalt_M` in the bulk table for water and salt molarities. When comparing transport at a specified salt concentration, use the measured concentrations to identify the two bracketing bulk states. Pure water supplies the zero-salt reference for water diffusion only.
+
+[Box preparation](CNT_NVT_reservoir_free/bulk_reference/build.py) · [Production workflow](CNT_NVT_reservoir_free/bulk_reference/run_bulk.sh) · [Reference values](CNT_NVT_reservoir_free/bulk_reference/bulk_GK.csv)
+
 ## Explore the data
 
-Clone the repository and read the row corresponding to the saltwater snapshot above. This example uses only the Python 3 standard library.
-
-```bash
-git clone https://github.com/YINGYING679/cnt-water-nacl-md.git
-cd cnt-water-nacl-md
-```
+Run this example from the repository root to read the saltwater system in Figure 3.
 
 ```python
 import csv
@@ -62,7 +109,20 @@ The 10 ns NVT production runs use a 2 fs time step. Velocities are saved every 4
 
 ![Six plots for the (22,22) CNT showing chloride velocity correlations, collective ionic current correlations, normalized curves and running transport integrals](CNT_NVT_reservoir_free/saltwater_NaCl/gk18/i22_Cl_CACF.png)
 
-*The left column follows individual chloride ions. The right column follows the collective charge current of sodium and chloride. From top to bottom, the panels show the correlation functions, their normalized forms and the running Green–Kubo integrals. The shaded interval marks 10–20 ps of correlation lag.*
+*Figure 4. Representative (22,22) CNT at six nominal NaCl concentrations. Source — [correlation data and plotting code](CNT_NVT_reservoir_free/saltwater_NaCl/gk18/).*
+
+The left column follows individual chloride ions. The right column follows the collective charge current of sodium and chloride. From top to bottom, the panels show the correlation functions, their normalized forms and the running Green–Kubo integrals. The shaded interval marks 10–20 ps of correlation lag.
+
+### Reading the output
+
+| Quantity | Calculation | Units |
+|---|---|---|
+| Water self-diffusion | Integrate the water center-of-mass VACF or fit the long-time MSD | 10⁻⁹ m²/s |
+| Ion self-diffusion | Integrate the individual ion VACFs separately for Na⁺ and Cl⁻ | 10⁻⁹ m²/s |
+| Green–Kubo conductivity | Sum the charge-weighted ion velocities first, then integrate the current autocorrelation function (CACF) | S/m |
+| Nernst–Einstein conductivity | Combine ion concentrations and self-diffusion coefficients without cross-correlations | S/m |
+
+The [analysis script for Figure 4](CNT_NVT_reservoir_free/saltwater_NaCl/gk18/analyze.py) splits each 10 ns trajectory into ten 1 ns blocks. It averages each running integral over 10–20 ps and reports the mean and standard error across blocks. Inspect the running integrals for a plateau before interpreting the estimates.
 
 [All five CNTs (PDF)](CNT_NVT_reservoir_free/saltwater_NaCl/CNT_Cl_CACF_all.pdf) · [Water and sodium in (22,22)](CNT_NVT_reservoir_free/saltwater_NaCl/gk18/i22_water_Na.png) · [Bulk analysis code](CNT_NVT_reservoir_free/bulk_reference/bulk_gk.py)
 
@@ -77,6 +137,6 @@ The CSV files and figures can be inspected without GROMACS. Reproducing simulati
 
 ## Related work
 
-[Haoyuan Quan and colleagues, *NanoFluidBuilder*](https://github.com/Haoyuan888/NanoFluidBuilder) provides tools for constructing slit pores and carbon nanotubes with and without reservoirs. Its geometry guide inspired the organization of this README.
+[Haoyuan Quan and colleagues, *NanoFluidBuilder*](https://github.com/Haoyuan888/NanoFluidBuilder) provides tools for constructing slit pores and carbon nanotubes with and without reservoirs. Its geometry guide inspired Figure 1. The planar slit examples in that guide belong to NanoFluidBuilder. This repository covers cylindrical CNTs and bulk solutions.
 
 For the corresponding transport methodology in graphene slits, see [Quan et al., *Electrolyte density, diffusivity and conductivity in graphene nanoconfinement predicted by separating interfacial from genuine confinement effects*](https://arxiv.org/abs/2609.35068).
