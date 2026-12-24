@@ -22,7 +22,6 @@ nacl	cnt_12_12	NaCl_5M_no_distance_seed17	7	EM/em.mdp; NPT/continue_20ns_to_500n
 nacl	cnt_22_22	NaCl_0.2M_no_distance_seed17	7	EM/em.mdp; NPT/continue_20ns_to_500ns/npt.mdp; NPT/test_0_20ns/npt.mdp; honeycombstructure.itp; parameters.txt; spce.itp; topol.top
 nacl	cnt_22_22	NaCl_1M_no_distance_seed17	7	EM/em.mdp; NPT/continue_20ns_to_500ns/npt.mdp; NPT/test_0_20ns/npt.mdp; honeycombstructure.itp; parameters.txt; spce.itp; topol.top
 nacl	cnt_22_22	NaCl_2M_no_distance_seed17	7	EM/em.mdp; NPT/continue_20ns_to_500ns/npt.mdp; NPT/test_0_20ns/npt.mdp; honeycombstructure.itp; parameters.txt; spce.itp; topol.top
-nacl	cnt_22_22	NaCl_3M_no_distance_seed17	5	EM/em.mdp; honeycombstructure.itp; parameters.txt; spce.itp; topol.top
 nacl	cnt_22_22	NaCl_3M_no_distance_seed18	7	EM/em.mdp; NPT/continue_20ns_to_500ns/npt.mdp; NPT/test_0_20ns/npt.mdp; honeycombstructure.itp; parameters.txt; spce.itp; topol.top
 nacl	cnt_22_22	NaCl_4M_no_distance_seed17	7	EM/em.mdp; NPT/continue_20ns_to_500ns/npt.mdp; NPT/test_0_20ns/npt.mdp; honeycombstructure.itp; parameters.txt; spce.itp; topol.top
 nacl	cnt_22_22	NaCl_5M_no_distance_seed17	7	EM/em.mdp; NPT/continue_20ns_to_500ns/npt.mdp; NPT/test_0_20ns/npt.mdp; honeycombstructure.itp; parameters.txt; spce.itp; topol.top

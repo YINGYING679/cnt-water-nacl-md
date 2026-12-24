@@ -1,12 +1,12 @@
-# 模拟配置覆盖范围
+# CNT simulations with reservoirs
 
-收录 CNT(6,6)、(8,8)、(9,9)、(10,10)、(12,12)、(22,22)、(30,30)、(40,40)。
+The archive covers eight armchair CNTs with indices (6,6), (8,8), (9,9), (10,10), (12,12), (22,22), (30,30) and (40,40).
 
-- pure_water/：8 套体系。
-- nacl/：每种管径 0.2、1、2、3、4、5 M，另保留 CNT(22,22) 3 M seed18，合计 49 套。
-- 保留源目录层级及 parameters.txt、topol.top、ITP、手写 MDP；包含已有报告目录中的测试 MDP。原文件不修改。
-- 生成的 *_mdout.mdp、轨迹、检查点、日志、结构坐标及索引不在本轮范围。
+- [Pure water](pure_water/) includes one configuration per tube, for 8 systems.
+- [NaCl solutions](nacl/) include six nominal concentrations per tube (0.2, 1, 2, 3, 4 and 5 M), for 48 systems.
 
-[逐体系清单](../docs/config-coverage.tsv)列出实际存在的文件。源目录中缺少的阶段不补造；例如 CNT(22,22) 3 M seed17 未发现 NPT 配置，seed18 单独保存。文件存在不代表阶段完成或结果已验证。
+For [(22,22) at 3 M](nacl/cnt_22_22/NaCl_3M_no_distance_seed18/), seed 18 supplied the NPT run through 500 ns. The earlier initialization failed during energy minimization and is excluded.
 
-这些配置是归档，尚不能独立运行：GROMACS 外部力场、结构坐标、索引、版本及其他依赖需另外准备。拓扑中的 include 路径沿用原始文件，需在运行前检查。模拟结果仍未复制。
+The [coverage table](../docs/config-coverage.tsv) lists archived parameters, topologies, force-field includes and manually prepared MDP inputs for each system. Some entries include test inputs. File availability alone does not establish run completion.
+
+Check topology include paths and GROMACS compatibility before use. Coordinates, index files, external force fields, generated MDP files, trajectories, logs and checkpoints are outside this archive. See [processed results](../results/) for the concentration tables.
