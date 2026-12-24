@@ -137,4 +137,4 @@ The CSV files and figures can be inspected without GROMACS. Reproducing simulati
 
 ## Related work
 
-[Haoyuan](https://github.com/Haoyuan888/NanoFluidBuilder)
+[NanoFluidBuilder](https://github.com/Haoyuan888/NanoFluidBuilder) by Haoyuan builds molecular models of carbon nanotubes and slit pores with or without reservoirs. Its geometry guide inspired Figure 1.
