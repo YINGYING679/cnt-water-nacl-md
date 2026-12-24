@@ -33,7 +33,7 @@ The [reservoir setup script](scripts/pure_water/setup_additional_pure_water_cnts
 
 ## Choose a system
 
-![Two baths joined by a CNT, a CNT that repeats along its axis, and a cubic bulk cell](docs/figures/systems.svg)
+![Two reservoirs joined by a CNT, a CNT that repeats along its axis, and a cubic bulk cell](docs/figures/systems.svg)
 
 *Figure 1. Simulation geometries used for both fluids. Source — project [reservoir inputs](CNT_NPT_reserivoir/) and [periodic and bulk inputs](CNT_NVT_reservoir_free/). Schematic sections are not to scale.*
 
