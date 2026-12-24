@@ -44,9 +44,11 @@ The [reservoir setup script](scripts/pure_water/setup_additional_pure_water_cnts
 | How does confinement affect motion along the tube? | Periodic 8 nm CNT, NVT | Five radii, 35 systems | [Water diffusion](CNT_NVT_reservoir_free/pure_water/pure_water_GK_MSD_10ns.csv) · [Ion transport](CNT_NVT_reservoir_free/saltwater_NaCl/transport_compare.csv) |
 | How do these properties vary in bulk solution? | Fully periodic cubic box, NVT production | Pure water and six NaCl solutions | [Bulk reference table](CNT_NVT_reservoir_free/bulk_reference/bulk_GK.csv) |
 
-The open systems use armchair tubes (n,n) with n = 6, 8, 9, 10, 12, 22, 30 and 40. The periodic series uses n = 10, 12, 22, 30 and 40. The six nominal NaCl concentrations are 0.2, 1, 2, 3, 4 and 5 M.
+The six nominal NaCl concentrations are 0.2, 1, 2, 3, 4 and 5 M.
 
 ### 1. CNT with two reservoirs
+
+**Armchair CNTs (i, i)** · `i = 6, 8, 9, 10, 12, 22, 30, 40`
 
 Water can enter and leave through either end of the tube. For pure water, the channel and reservoirs contain only water molecules. In the NaCl series, both species of ion can also exchange with the reservoirs. Comparing the channel concentration with the reservoir concentration gives the partition ratio for each species.
 
@@ -61,6 +63,8 @@ The tube axis runs along z. Carbon is teal, oxygen red, hydrogen light gray, sod
 [Pure-water setup](scripts/pure_water/setup_additional_pure_water_cnts.py) · [NaCl inputs](CNT_NPT_reserivoir/nacl/) · [Ion partitioning analysis](scripts/nacl/analyze_new_radius_ion_partition_concentrations.py)
 
 ### 2. Periodic CNTs
+
+**Armchair CNTs (i, i)** · `i = 10, 12, 22, 30, 40`
 
 The periodic models omit both reservoirs. Water and ions cross the periodic boundary along the tube axis. Each cell has a fixed number of particles, so the concentration inside the tube can differ substantially from the reservoir label.
 
