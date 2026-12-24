@@ -1,13 +1,38 @@
-# 跨半径 C 与 deficit length 结果表
+# Water and NaCl partitioning in CNTs with reservoirs
 
-本次仅收录 CSV 汇总结果及来源清单，没有图、扩散系数或相态结果。数值来自已有分析，不重新运行轨迹计算。
+The NPT series covers **8 pure-water systems and 48 NaCl systems**. The armchair CNT indices are 6, 8, 9, 10, 12, 22, 30 and 40. Each radius has six nominal NaCl concentrations (0.2, 1, 2, 3, 4 and 5 M).
 
-- pure_water/：8 种管径 (6,8,9,10,12,22,30,40) 的管内/水库水浓度、分配比及 SEM；分别保存 δex 和 δΘ。
-- nacl/ion_concentration_comparison_i6_i40.csv：8 种管径 × 6 种浓度，共 48 行；旧 5 种管径取已有浓度汇总，新增 9、10、40 取已有 summary.json。不同来源的分析定义应结合原脚本核查，不宣称重新统一计算。
-- nacl/Na_Cl_deficit_lengths_i8_i40_300_500ns.csv：7 种管径 × 6 种浓度，共 42 行；保留 K、SEM、零计数/间歇采样标记及两类亏损长度，另附两张横向比较表。现有汇总不含 CNT(6,6)，未填造。
-- nacl/water_concentration_comparison_i6_i30.csv：现有 5 种管径 (6,8,12,22,30) × 6 种浓度的盐水中水浓度。尚未找到新增 9、10、40 的同类完整浓度总表，未补造。
-- nacl/saltwater_system_composition_i6_i40.csv：8 种管径 (6,8,9,10,12,22,30,40) × 6 种浓度，共 48 行；记录初始全盒 NaCl 对数、水分子数及由水分子数换算的平均盐浓度。可复制的 Markdown 版本为 `saltwater_system_composition_compact_i6_i40.md`。
+## NaCl solutions
 
-C 单位为 M，半径及亏损长度为 nm。δex=R(1−√K)，δΘ=R(1−K)/2，定义不能混用。盐水表分析区间为 300–500 ns；纯水方法及统计口径见 docs/methods/ 和原来源。
+Each table below has one row per tube and nominal concentration. The concentration and surface deficit analyses cover 300–500 ns.
 
-source-manifest.tsv 记录每份源文件校验和及提取操作；提取表只删去无关列，合并表直接采用已报告的浓度数值。未收录径向逐箱曲线与其他结果。
+| Table | Systems | Contents |
+|---|---:|---|
+| [Initial composition](nacl/saltwater_system_composition_i6_i40.csv) · [Compact view](nacl/saltwater_system_composition_compact_i6_i40.md) | 48 | Whole-system water and NaCl counts and estimated mean salt concentration |
+| [Ion concentrations](nacl/ion_concentration_comparison_i6_i40.csv) | 48 | Na⁺ and Cl⁻ concentrations in the CNT and reservoirs, with standard errors |
+| [Water concentration and occupancy](nacl/water_C_N_central_4nm_i6_i40_300_500ns.csv) | 48 | Mean water count in the central 4 nm, channel and reservoir concentrations, and standard errors |
+| [Surface deficit lengths](nacl/saltwater_surface_deficit_lengths_water_Na_Cl_i6_i40_300_500ns.csv) | 48 | Partition ratios, surface deficit lengths and sampling flags for water, Na⁺ and Cl⁻ |
+
+**Why include (6,6)?** Neither Na⁺ nor Cl⁻ was observed in the sampled channel region in any of the four 50 ns blocks at any of the six concentrations. Both measured ion partition ratios are zero. The surface deficit length for each ion is therefore half the tube radius (0.20334 nm). Ionic self-diffusion cannot be estimated from these empty samples. Water occupancy is measured separately.
+
+## Pure water
+
+Each table covers all eight radii. See [water concentrations and partition ratios](pure_water/concentration_comparison_i6_i40.csv), [exclusion lengths](pure_water/pure_water_delta_ex_R_K_table_i6_i40_300_500ns.csv) and [surface deficit lengths](pure_water/pure_water_delta_theta_R_K_table_i6_i40_300_500ns.csv).
+
+## Definitions
+
+For each species, the partition ratio is $K=C_{\\mathrm{CNT}}/C_{\\mathrm{reservoir}}$. Concentrations are in mol/L (M). The CNT radius $R$ and both lengths are in nm. SEM denotes the standard error of the mean.
+
+| Quantity | Definition |
+|---|---|
+| Exclusion length | $\\delta_{\\mathrm{ex}}=R(1-\\sqrt{K})$ |
+| Surface deficit length | $\\delta_{\\Theta}=R(1-K)/2$ |
+
+## Additional tables with narrower coverage
+
+- The [detailed ion table](nacl/Na_Cl_deficit_lengths_i8_i40_300_500ns.csv) covers seven radii from (8,8) to (40,40) at six concentrations (42 rows). It includes both length definitions, uncertainty estimates and counts of blocks with ions. See also the wide tables for [exclusion lengths](nacl/Na_Cl_delta_ex_wide_table_i8_i40_300_500ns.csv) and [surface deficit lengths](nacl/Na_Cl_delta_theta_wide_table_i8_i40_300_500ns.csv).
+- The [earlier water comparison](nacl/water_concentration_comparison_i6_i30.csv) covers indices 6, 8, 12, 22 and 30 (30 rows). It includes the water partition ratio and its SEM.
+
+## Data sources
+
+The [source manifest](source-manifest.tsv) records original paths, extraction steps and source SHA-256 checksums. The ion concentration table combines earlier summaries with separate analyses for indices 9, 10 and 40. See the [methods](../docs/methods/) for sampling conventions. The [periodic CNT and bulk transport results](../CNT_NVT_reservoir_free/) are maintained separately.
