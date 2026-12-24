@@ -11,7 +11,7 @@ Molecular dynamics simulations of water and NaCl in carbon nanotubes: methods, s
 - [精选结果建议](docs/results-selection.md)（结果文件尚未复制）
 - [来源及 SHA256 清单](docs/source-manifest.tsv)
 - `scripts/pure_water/`、`scripts/nacl/`：首批精选源码
-- `configs/`：8 种管径的全部现有纯水与 NaCl 参数、拓扑、手写 MDP 配置（见 [覆盖清单](docs/config-coverage.tsv)）
+- `CNT_NPT_reserivoir/`：8 种管径的全部现有纯水与 NaCl 参数、拓扑、手写 MDP 配置（见 [覆盖清单](docs/config-coverage.tsv)）
 
 ## 使用范围
 
