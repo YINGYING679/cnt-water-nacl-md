@@ -1,0 +1,9 @@
+CNT,radius_nm_pure_reference,Smax_0.2M,Smax_1M,Smax_2M,Smax_3M,Smax_4M,Smax_5M,Smax_pure,pure_water_state,water_state_0.2M,water_state_1M,water_state_2M,water_state_3M,water_state_4M,water_state_5M
+"(6,6)",0.4066876765,5.793352,5.829219,5.909201,5.961780,5.977639,6.073382,5.815004,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like
+"(8,8)",0.5424202565,26.245699,23.127134,22.608398,20.207860,19.694609,15.605694,25.064710,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like
+"(9,9)",0.610097073,17.898512,20.873852,16.236508,15.705748,12.806976,10.578030,16.805775,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like,Crystal/solid-like
+"(10,10)",0.6780700155,2.166034,2.187613,2.122927,2.097090,2.059060,2.061110,2.193353,Liquid,Liquid,Liquid,Liquid,Liquid,Liquid,Liquid
+"(12,12)",0.8136767245,1.784907,1.789127,1.813717,1.805180,1.804182,1.798416,1.792428,Liquid,Liquid,Liquid,Liquid,Liquid,Liquid,Liquid
+"(22,22)",1.4916378485,1.624854,1.654474,1.625021,1.642297,1.617343,1.594688,1.633610,Liquid,Liquid,Liquid,Liquid,Liquid,Liquid,Liquid
+"(30,30)",2.0340026145,1.613809,1.627422,1.593299,1.592816,1.570707,1.600494,1.631045,Liquid,Liquid,Liquid,Liquid,Liquid,Liquid,Liquid
+"(40,40)",2.71198613,1.570964,1.582380,1.597789,1.601475,1.574144,1.561914,1.600391,Liquid,Liquid,Liquid,Liquid,Liquid,Liquid,Liquid

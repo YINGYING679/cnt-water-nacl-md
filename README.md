@@ -2,7 +2,7 @@
 
 This repository contains GROMACS inputs, Python analysis scripts and simulation results for **pure water and aqueous sodium chloride (NaCl) in carbon nanotubes (CNTs)**. We study how tube radius affects water structure, water uptake and axial diffusion. In salt solutions, we also measure how many ions enter the tube and how their collective motion contributes to electrical conductivity.
 
-[Features](#features) · [Getting started](#getting-started) · [Choose a system](#choose-a-system) · [Explore the data](#explore-the-data) · [Transport analysis](#transport-analysis) · [Simulation files](#simulation-files)
+[Features](#features) · [Getting started](#getting-started) · [Choose a system](#choose-a-system) · [Water layers and state](#water-layers-and-state) · [Explore the data](#explore-the-data) · [Transport analysis](#transport-analysis) · [Simulation files](#simulation-files)
 
 ## Features
 
@@ -85,6 +85,20 @@ Read `Cw_M` and `Csalt_M` in the bulk table for water and salt molarities. When 
 
 [Box preparation](CNT_NVT_reservoir_free/bulk_reference/build.py) · [Production workflow](CNT_NVT_reservoir_free/bulk_reference/run_bulk.sh) · [Reference values](CNT_NVT_reservoir_free/bulk_reference/bulk_GK.csv)
 
+## Water layers and state
+
+Looking down the tube axis, a single file of water appears as one central dot. Wider tubes accommodate cylindrical shells. In the widest tubes, water near the wall remains layered while the core becomes bulk-like.
+
+![Six schematic cross-sections showing pure water from a single file at i = 6 to a bulk-like core with wall layers at i = 30 and 40](docs/figures/water-layers.svg)
+
+*Figure 4. Pure-water cross-sections based on the [layer classifications](scripts/pure_water/summarize_pure_water_phase_state_i6_i40.py). Dots illustrate the arrangement of water, not measured molecule counts.*
+
+![Water state screening by tube radius for pure water and six nominal NaCl concentrations](docs/figures/water-states.png)
+
+*Figure 5. [Maximum static structure factors and screening labels](results/water-states.csv) for the selected water layer in the central 4 nm of each CNT, measured over 300–500 ns.*
+
+The empirical threshold $S_{\max} \geq 2.85$ classifies the selected layer as crystal/solid-like for **i = 6, 8 and 9**. The other five radii fall below the threshold and are classified as liquid. The labels agree across pure water and all six nominal salt concentrations at each radius. A liquid can still form radial layers, as illustrated by the (12,12) CNT.
+
 ## Explore the data
 
 Run this example from the repository root to read the saltwater system in Figure 3.
@@ -113,7 +127,7 @@ The 10 ns NVT production runs use a 2 fs time step. Velocities are saved every 4
 
 ![Six plots for the (22,22) CNT showing chloride velocity correlations, collective ionic current correlations, normalized curves and running transport integrals](CNT_NVT_reservoir_free/saltwater_NaCl/gk18/i22_Cl_CACF.png)
 
-*Figure 4. Representative (22,22) CNT at six nominal NaCl concentrations. Source — [correlation data and plotting code](CNT_NVT_reservoir_free/saltwater_NaCl/gk18/).*
+*Figure 6. Representative (22,22) CNT at six nominal NaCl concentrations. Source — [correlation data and plotting code](CNT_NVT_reservoir_free/saltwater_NaCl/gk18/).*
 
 The left column follows individual chloride ions. The right column follows the collective charge current of sodium and chloride. From top to bottom, the panels show the correlation functions, their normalized forms and the running Green–Kubo integrals. The shaded interval marks 10–20 ps of correlation lag.
 
@@ -126,7 +140,7 @@ The left column follows individual chloride ions. The right column follows the c
 | Green–Kubo conductivity | Sum the charge-weighted ion velocities first, then integrate the current autocorrelation function (CACF) | S/m |
 | Nernst–Einstein conductivity | Combine ion concentrations and self-diffusion coefficients without cross-correlations | S/m |
 
-The [analysis script for Figure 4](CNT_NVT_reservoir_free/saltwater_NaCl/gk18/analyze.py) splits each 10 ns trajectory into ten 1 ns blocks. It averages each running integral over 10–20 ps and reports the mean and standard error across blocks. Inspect the running integrals for a plateau before interpreting the estimates.
+The [analysis script for Figure 6](CNT_NVT_reservoir_free/saltwater_NaCl/gk18/analyze.py) splits each 10 ns trajectory into ten 1 ns blocks. It averages each running integral over 10–20 ps and reports the mean and standard error across blocks. Inspect the running integrals for a plateau before interpreting the estimates.
 
 [All five CNTs (PDF)](CNT_NVT_reservoir_free/saltwater_NaCl/CNT_Cl_CACF_all.pdf) · [Water and sodium in (22,22)](CNT_NVT_reservoir_free/saltwater_NaCl/gk18/i22_water_Na.png) · [Bulk analysis code](CNT_NVT_reservoir_free/bulk_reference/bulk_gk.py)
 
