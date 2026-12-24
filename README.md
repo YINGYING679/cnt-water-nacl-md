@@ -137,6 +137,4 @@ The CSV files and figures can be inspected without GROMACS. Reproducing simulati
 
 ## Related work
 
-[Haoyuan Quan and colleagues, *NanoFluidBuilder*](https://github.com/Haoyuan888/NanoFluidBuilder) provides tools for constructing slit pores and carbon nanotubes with and without reservoirs. Its geometry guide inspired Figure 1. The planar slit examples in that guide belong to NanoFluidBuilder. This repository covers cylindrical CNTs and bulk solutions.
-
-For the corresponding transport methodology in graphene slits, see [Quan et al., *Electrolyte density, diffusivity and conductivity in graphene nanoconfinement predicted by separating interfacial from genuine confinement effects*](https://arxiv.org/abs/2609.35068).
+[Haoyuan](https://github.com/Haoyuan888/NanoFluidBuilder)
