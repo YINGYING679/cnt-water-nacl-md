@@ -12,8 +12,9 @@
 <g stroke="#126d70" stroke-width="6"><path d="M112 120H292M112 174H292M436 120H744M436 174H744M145 312H179"/></g>
 <path d="M112 72V120M112 174V222M292 72V120M292 174V222M355 312H389" stroke="#ba621c" stroke-width="6"/>
 <g font-size="17">
-<text x="68" y="153" font-size="15">Reservoir</text><text x="202" y="153">Channel</text><text x="336" y="153" font-size="15">Reservoir</text>
-<text x="590" y="153">8 nm along z</text><text x="920" y="153">No walls</text>
+<text x="68" y="153" font-size="15">Reservoir</text><text x="202" y="153">CNT lumen</text><text x="336" y="153" font-size="15">Reservoir</text>
+<text x="590" y="153">CNT lumen</text><text x="920" y="153">Bulk solution</text>
+<text x="590" y="204"><tspan font-style="italic">L</tspan><tspan dy="4" font-size="12">CNT</tspan><tspan dy="-4"> = 8 nm</tspan></text>
 <text x="202" y="262">NPT · Equilibrium uptake</text><text x="590" y="262">NVT · Axial transport</text><text x="920" y="262">NVT · 3D transport</text>
 <rect x="572" y="303" width="31" height="17" fill="#e1f3fc"/><path d="M734 312H771" stroke="#668199" stroke-width="2" stroke-dasharray="6 5"/>
 <g text-anchor="start"><text x="190" y="318">CNT wall</text><text x="400" y="318">End sheet</text><text x="614" y="318">Liquid</text><text x="783" y="318">Periodic cell</text></g></g></svg>
