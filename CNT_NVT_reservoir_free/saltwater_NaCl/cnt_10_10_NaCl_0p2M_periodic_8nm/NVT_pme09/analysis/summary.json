@@ -1,0 +1,68 @@
+{
+  "checked_frames": 5001,
+  "frame_interval_ps": 2.0,
+  "box_nm": [
+    8.094,
+    8.362341,
+    8.0
+  ],
+  "logged_rcoulomb_nm": 0.9,
+  "EM_Fmax_kJ_mol_nm": 846.73999,
+  "descriptive_analysis_window_ns": [
+    0,
+    10
+  ],
+  "diffusion_block_ns": 1,
+  "MSD_fit_window_ps": [
+    20,
+    200
+  ],
+  "MSD_time_origin_spacing_ps": 20.0,
+  "frames_with_any_water_outside_CNT": 0,
+  "central_4nm_water_count_mean": 91.48310337932413,
+  "central_4nm_water_count_SD": 2.4945870293719117,
+  "full_8nm_water_count_mean": 183.0,
+  "central_4nm_Cw_M": 26.292448808146688,
+  "full_8nm_Cw_M": 26.297304934772704,
+  "central_4nm_Cw_over_old_bulk": 0.48118299497563427,
+  "full_8nm_Cw_over_old_bulk": 0.48127186785206116,
+  "old_Cw_over_old_bulk": 0.48078362876326003,
+  "Dz_1e-9_m2_s": 2.404918567005126,
+  "Dz_block_SEM_1e-9_m2_s": 0.04453953150972728,
+  "Dz_over_old_bulk_Dxy": 0.9027010810543906,
+  "old_Dz_over_old_bulk_Dxy": 0.8770967609709233,
+  "nominal_reference_NaCl": "0.2M",
+  "reference_Csalt_bulk_M": 0.22343714746469706,
+  "NaCl_pairs_loaded": 0,
+  "central_4nm_Csalt_M": 0.0,
+  "central_4nm_Csalt_over_old_bulk": 0.0,
+  "central_4nm_delta_theta_salt_nm": 0.3390350097171585,
+  "central_4nm_delta_theta_water_nm": 0.17589712833986287,
+  "central_4nm_net_charge_e": 0.0,
+  "ions": {
+    "Na": {
+      "number_loaded": 0,
+      "frames_with_ion_outside_CNT": 0,
+      "central_4nm_mean_count": 0.0,
+      "central_4nm_C_M": 0.0,
+      "central_4nm_C_over_old_bulk": 0.0,
+      "central_4nm_delta_theta_nm": 0.3390350097171585,
+      "Dz_status": "no_ions_loaded",
+      "exploratory_Dz_1e-9_m2_s": null,
+      "exploratory_Dz_block_SEM_1e-9_m2_s": null,
+      "exploratory_Dz_over_old_bulk_Dxy": null
+    },
+    "Cl": {
+      "number_loaded": 0,
+      "frames_with_ion_outside_CNT": 0,
+      "central_4nm_mean_count": 0.0,
+      "central_4nm_C_M": 0.0,
+      "central_4nm_C_over_old_bulk": 0.0,
+      "central_4nm_delta_theta_nm": 0.3390350097171585,
+      "Dz_status": "no_ions_loaded",
+      "exploratory_Dz_1e-9_m2_s": null,
+      "exploratory_Dz_block_SEM_1e-9_m2_s": null,
+      "exploratory_Dz_over_old_bulk_Dxy": null
+    }
+  }
+}

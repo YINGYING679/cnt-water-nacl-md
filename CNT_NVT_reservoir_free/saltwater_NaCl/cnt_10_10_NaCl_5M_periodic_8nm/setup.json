@@ -1,0 +1,47 @@
+{
+  "reference": "CNT_NPT_NaCl_rigid_only/cnt_10_10/NaCl_5M_no_distance_seed17",
+  "reference_analysis_window_ns": [
+    300,
+    500
+  ],
+  "nominal_reference_NaCl": "5M",
+  "reference_Csalt_bulk_M": 5.018000521502367,
+  "reference_Csalt_CNT_M": 0.33726609163972276,
+  "reference_Cw_CNT_M": 25.377704034292858,
+  "reference_Cw_bulk_M": 49.37977255840586,
+  "reference_C_ratio": 0.5139291778595765,
+  "reference_Dz_1e-9_m2_s": 2.062569391919952,
+  "reference_bulk_Dxy_1e-9_m2_s": 1.025045726190681,
+  "reference_D_ratio": 2.012173056498622,
+  "reference_central_4nm_water_count": 88.30030015993603,
+  "reference_central_4nm_NaCl_equivalent_count": 1.1734984806077569,
+  "reference_ions": {
+    "Na": {
+      "C_CNT_M": 0.36038595279629776,
+      "C_bulk_M": 5.0201051936313235,
+      "Dxy_bulk_1e-9_m2_s": 0.4657392548232299
+    },
+    "Cl": {
+      "C_CNT_M": 0.3141462304831478,
+      "C_bulk_M": 5.01589584937341,
+      "Dxy_bulk_1e-9_m2_s": 0.5578287187450308
+    }
+  },
+  "box_nm": [
+    8.094,
+    8.362341,
+    8.0
+  ],
+  "geometric_volume_nm3": 11.555505404319884,
+  "radius_nm_for_normalization": 0.678070019434317,
+  "carbon_atoms": 1320,
+  "water_molecules": 177,
+  "NaCl_pairs": 2,
+  "initial_NaCl_CNT_M": 0.28740223972429185,
+  "initial_snapshot_times_ps": [
+    380000.0,
+    462000.0
+  ],
+  "initial_min_inter_half_heavy_atom_distance_nm": 0.2980815331379029,
+  "velocity_seed": 106008
+}

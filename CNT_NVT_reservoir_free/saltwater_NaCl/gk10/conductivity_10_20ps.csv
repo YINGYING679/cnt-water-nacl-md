@@ -1,0 +1,7 @@
+nominal_M,NaCl_pairs,sigma_z_GK_S_per_m,SEM_S_per_m,sampling
+0.2,0,,,no_ions_loaded
+1,0,,,no_ions_loaded
+2,0,,,no_ions_loaded
+3,1,0.5223790446038443,0.02440135163054933,exploratory
+4,2,1.6328284943762612,0.17182311512007753,exploratory
+5,2,1.1642410376695067,0.08498554897474186,exploratory

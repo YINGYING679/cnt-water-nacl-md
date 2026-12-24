@@ -1,0 +1,15 @@
+cutoff-scheme = Verlet
+constraints = hbonds
+pbc = xyz
+coulombtype = PME
+rcoulomb = 0.9
+fourierspacing = 0.1
+pme-order = 4
+vdw-type = Cut-off
+vdw-modifier = Potential-shift-Verlet
+rvdw = 0.9
+DispCorr = no
+integrator = steep
+nsteps = 100000
+emtol = 1000
+emstep = 0.01

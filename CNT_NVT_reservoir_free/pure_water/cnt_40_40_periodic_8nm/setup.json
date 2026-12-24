@@ -1,0 +1,29 @@
+{
+  "reference": "CNT_NPT/cnt_40_40, reservoir, central 4.0 nm, 300\u2013500 ns",
+  "reference_Cw_CNT_M": 47.56079115,
+  "reference_Cw_bulk_M": 55.25545882,
+  "reference_C_ratio": 0.86074376,
+  "reference_Dz_1e-9_m2_s": 2.338103822,
+  "reference_bulk_Dxy_1e-9_m2_s": 2.764954847,
+  "reference_D_ratio": 0.8456209780557042,
+  "reference_central_4nm_count_from_density": 2647.1878743332995,
+  "box_nm": [
+    8.094,
+    8.362341,
+    8.0
+  ],
+  "carbon_atoms": 5280,
+  "water_molecules": 5294,
+  "radius_nm_for_normalization": 2.71198613,
+  "geometric_volume_nm3": 184.84801355031013,
+  "initial_Cw_CNT_M": 47.557415699388756,
+  "axial_repeat_units": 33,
+  "initial_water_snapshot_times_ps": [
+    330000.0,
+    380000.0
+  ],
+  "initial_min_inter_half_OO_before_repair_nm": 0.09452813385808459,
+  "initial_water_molecules_translated_for_clearance": 74,
+  "initial_min_OO_nm": 0.2218963722100928,
+  "initial_min_C_OW_nm": 0.2812418887719257
+}

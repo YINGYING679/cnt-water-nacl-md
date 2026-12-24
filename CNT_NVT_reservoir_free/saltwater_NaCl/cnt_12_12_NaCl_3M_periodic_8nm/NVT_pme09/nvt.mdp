@@ -1,0 +1,36 @@
+; Reservoir-free CNT(12,12), 3M NaCl reservoir reference.
+; Fixed loading and volume, with the original solution force field.
+integrator           = md
+nsteps               = 5000000       ; 10 ns at 2 fs
+dt                   = 0.002
+continuation         = no
+gen-vel              = yes
+gen-temp             = 300
+gen-seed             = 124208
+
+nstxout-compressed   = 1000
+nstvout              = 2
+
+constraints          = hbonds
+cutoff-scheme        = verlet
+rlist                = 0.9
+pbc                  = xyz
+
+coulombtype          = pme
+rcoulomb             = 0.9
+fourierspacing       = 0.1
+pme-order            = 4
+
+vdw-type             = Cut-off
+vdw-modifier         = Potential-shift-Verlet
+DispCorr             = no
+rvdw                 = 0.9
+
+tcoupl               = v-rescale
+tc-grps              = HCS Water_Na_Cl
+tau_t                = 0.5 0.5
+ref_t                = 300 300
+pcoupl               = no
+
+freezegrps           = HCS
+freezedim            = Y Y Y

@@ -1,0 +1,15 @@
+*.trr
+*.xtc
+*.cpt
+*.edr
+*.tpr
+*.log
+__pycache__/
+*.jobid
+*.lock
+*.err
+*.out
+*.partial
+*.npy
+*.pyc
+.*_offsets.npz

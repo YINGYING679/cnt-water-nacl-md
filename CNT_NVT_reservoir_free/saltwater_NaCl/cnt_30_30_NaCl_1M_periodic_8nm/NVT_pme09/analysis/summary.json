@@ -1,0 +1,72 @@
+{
+  "checked_frames": 5001,
+  "frame_interval_ps": 2.0,
+  "box_nm": [
+    8.094,
+    8.36234,
+    8.0
+  ],
+  "logged_rcoulomb_nm": 0.9,
+  "EM_Fmax_kJ_mol_nm": 885.23462,
+  "descriptive_analysis_window_ns": [
+    0,
+    10
+  ],
+  "diffusion_block_ns": 1,
+  "MSD_fit_window_ps": [
+    20,
+    200
+  ],
+  "MSD_time_origin_spacing_ps": 20.0,
+  "frames_with_any_water_outside_CNT": 0,
+  "central_4nm_water_count_mean": 1388.7252549490102,
+  "central_4nm_water_count_SD": 8.026013958372362,
+  "full_8nm_water_count_mean": 2776.0,
+  "central_4nm_Cw_M": 44.35601840232248,
+  "full_8nm_Cw_M": 44.33285368939599,
+  "central_4nm_Cw_over_old_bulk": 0.8187229962410288,
+  "full_8nm_Cw_over_old_bulk": 0.8182954221742534,
+  "old_Cw_over_old_bulk": 0.8181588099282916,
+  "Dz_1e-9_m2_s": 2.3704687662311166,
+  "Dz_block_SEM_1e-9_m2_s": 0.01835041421548238,
+  "Dz_over_old_bulk_Dxy": 1.0440848009735761,
+  "old_Dz_over_old_bulk_Dxy": 0.8830981240663958,
+  "nominal_reference_NaCl": "1M",
+  "reference_Csalt_bulk_M": 1.1384816810264418,
+  "NaCl_pairs_loaded": 43,
+  "central_4nm_Csalt_M": 0.6553244276948436,
+  "central_4nm_Csalt_over_old_bulk": 0.5756126239150469,
+  "central_4nm_delta_theta_salt_nm": 0.4316025155044401,
+  "central_4nm_delta_theta_water_nm": 0.18435894947501438,
+  "central_4nm_net_charge_e": -0.04359128174365127,
+  "ions": {
+    "Na": {
+      "number_loaded": 43,
+      "frames_with_ion_outside_CNT": 0,
+      "central_4nm_mean_count": 20.495500899820037,
+      "central_4nm_C_M": 0.6546282728260847,
+      "central_4nm_C_over_old_bulk": 0.5749024382604567,
+      "central_4nm_delta_theta_nm": 0.43232477524228613,
+      "Dz_status": "few_ions_exploratory",
+      "exploratory_Dz_1e-9_m2_s": 0.9924804375856754,
+      "exploratory_Dz_block_SEM_1e-9_m2_s": 0.028274127007504722,
+      "exploratory_Dz_over_old_bulk_Dxy": 0.9922182397701083,
+      "positive_finite_fit_blocks": 10,
+      "surviving_origin_ion_pairs_at_200ps": 17630
+    },
+    "Cl": {
+      "number_loaded": 43,
+      "frames_with_ion_outside_CNT": 0,
+      "central_4nm_mean_count": 20.53909218156369,
+      "central_4nm_C_M": 0.6560205825636024,
+      "central_4nm_C_over_old_bulk": 0.5763230534851689,
+      "central_4nm_delta_theta_nm": 0.4308800077041798,
+      "Dz_status": "few_ions_exploratory",
+      "exploratory_Dz_1e-9_m2_s": 1.2547491544685399,
+      "exploratory_Dz_block_SEM_1e-9_m2_s": 0.047268525458590734,
+      "exploratory_Dz_over_old_bulk_Dxy": 0.945150835299633,
+      "positive_finite_fit_blocks": 10,
+      "surviving_origin_ion_pairs_at_200ps": 17630
+    }
+  }
+}

@@ -1,0 +1,7 @@
+array_index,i,nominal_M,waters,pairs,atoms,Fmax,trr_bytes,source,t1_ps,t2_ps
+0,40,0.2,5281,18,21159,966.42328,635070254028,CNT_NPT_NaCl_rigid_only/cnt_40_40/NaCl_0.2M_no_distance_seed17,318000.0,450000.0
+1,40,1,5219,88,21113,969.87854,633690253476,CNT_NPT_NaCl_rigid_only/cnt_40_40/NaCl_1M_no_distance_seed17,322000.0,324000.0
+2,40,2,5128,173,21010,967.56763,630600252240,CNT_NPT_NaCl_rigid_only/cnt_40_40/NaCl_2M_no_distance_seed17,356000.0,446000.0
+3,40,3,5028,256,20876,951.75677,626580250632,CNT_NPT_NaCl_rigid_only/cnt_40_40/NaCl_3M_no_distance_seed17,442000.0,480000.0
+4,40,4,4927,331,20723,984.81836,621990248796,CNT_NPT_NaCl_rigid_only/cnt_40_40/NaCl_4M_no_distance_seed17,320000.0,406000.0
+5,40,5,4814,410,20542,732.13141,616560246624,CNT_NPT_NaCl_rigid_only/cnt_40_40/NaCl_5M_no_distance_seed17,472000.0,484000.0

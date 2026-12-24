@@ -1,0 +1,34 @@
+{
+  "checked_frames": 5001,
+  "frame_interval_ps": 2.0,
+  "box_nm": [
+    8.094,
+    8.362341,
+    8.0
+  ],
+  "logged_rcoulomb_nm": 0.9,
+  "EM_Fmax_kJ_mol_nm": 882.86981,
+  "descriptive_analysis_window_ns": [
+    0,
+    10
+  ],
+  "diffusion_block_ns": 1,
+  "MSD_fit_window_ps": [
+    20,
+    200
+  ],
+  "MSD_time_origin_spacing_ps": 20.0,
+  "frames_with_any_water_outside_CNT": 0,
+  "central_4nm_water_count_mean": 2646.1889622075587,
+  "central_4nm_water_count_SD": 10.706263874142625,
+  "full_8nm_water_count_mean": 5294.0,
+  "central_4nm_Cw_M": 47.54284416125387,
+  "full_8nm_Cw_M": 47.557415699388756,
+  "central_4nm_Cw_over_old_bulk": 0.8604189554579446,
+  "full_8nm_Cw_over_old_bulk": 0.8606826676493925,
+  "old_Cw_over_old_bulk": 0.86074376,
+  "Dz_1e-9_m2_s": 2.829483025570066,
+  "Dz_block_SEM_1e-9_m2_s": 0.021779437385267428,
+  "Dz_over_old_bulk_Dxy": 1.0233378778825555,
+  "old_Dz_over_old_bulk_Dxy": 0.8456209780557042
+}

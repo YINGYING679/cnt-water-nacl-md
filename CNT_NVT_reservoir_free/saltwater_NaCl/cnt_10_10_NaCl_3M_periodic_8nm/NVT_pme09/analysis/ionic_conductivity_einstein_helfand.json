@@ -1,0 +1,67 @@
+{
+  "method": "axial Einstein\u2013Helfand from all loaded ions with unwrapped z coordinates",
+  "nominal_reference_NaCl": "3M",
+  "NaCl_pairs": 1,
+  "tube_geometric_volume_nm3": 11.555505404319884,
+  "temperature_K": 300.0,
+  "trajectory_ns": [
+    0,
+    10.0
+  ],
+  "frame_interval_ps": 2.0,
+  "frames_with_ion_outside_CNT": 0,
+  "block_length_ns": 2.0,
+  "fit_window_diagnostics": [
+    {
+      "lag_fit_ps": [
+        20,
+        200
+      ],
+      "pooled_sigma_z_S_per_m": 0.3115094724478348,
+      "pooled_Fit_R2": 0.9784417632693563,
+      "block_mean_sigma_z_S_per_m": 0.3132345804092059,
+      "block_SEM_sigma_z_S_per_m": 0.03280599217404897,
+      "block_sigma_z_S_per_m": [
+        0.40878192953297005,
+        0.35662570369663676,
+        0.25798976434500237,
+        0.3158752402937016,
+        0.22690026417771844
+      ]
+    },
+    {
+      "lag_fit_ps": [
+        100,
+        400
+      ],
+      "pooled_sigma_z_S_per_m": 0.08795136092693155,
+      "pooled_Fit_R2": 0.8463958991926169,
+      "block_mean_sigma_z_S_per_m": 0.08070475352693943,
+      "block_SEM_sigma_z_S_per_m": 0.0274065893608792,
+      "block_sigma_z_S_per_m": [
+        0.033222373676796736,
+        0.14018871686726195,
+        0.12910120135979497,
+        0.00019009784999718784,
+        0.10082137788084625
+      ]
+    },
+    {
+      "lag_fit_ps": [
+        200,
+        600
+      ],
+      "pooled_sigma_z_S_per_m": 0.06903813816080419,
+      "pooled_Fit_R2": 0.9595557919917459,
+      "block_mean_sigma_z_S_per_m": 0.09984148154359436,
+      "block_SEM_sigma_z_S_per_m": 0.03989161341799669,
+      "block_sigma_z_S_per_m": [
+        0.006676412197926985,
+        0.1851114313199656,
+        0.1700813078008383,
+        0.0015906013742680283,
+        0.13574765502497288
+      ]
+    }
+  ]
+}
